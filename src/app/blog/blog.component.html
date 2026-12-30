@@ -7,8 +7,21 @@
       <a [href]="blogUrl" rel="noopener noreferrer">Rock Paper Science</a>. A few favourites are highlighted below.
     </p>
 
+    <div class="filters mb-4" role="group" aria-label="Filter articles by theme">
+      <button type="button" class="filter-btn" [class.active]="activeTheme() === 'all'" (click)="setTheme('all')">
+        All
+      </button>
+      @for (theme of themes(); track theme) {
+        <button type="button" class="filter-btn" [class.active]="activeTheme() === theme" (click)="setTheme(theme)">
+          {{ themeLabel(theme) }}
+        </button>
+      }
+    </div>
+
+    <p class="article-count">{{ filteredArticles().length }} articles</p>
+
     <div class="row g-4">
-      @for (article of articles; track article.url) {
+      @for (article of filteredArticles(); track article.url) {
         <div class="col-md-6">
           <article class="card h-100 hmr-card">
             <div class="card-body d-flex flex-column">

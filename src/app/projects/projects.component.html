@@ -3,7 +3,8 @@
     <p class="page-eyebrow">Selected work</p>
     <h1 class="page-title">Projects</h1>
     <p class="page-lead mb-4">
-      Selected work across data science, software engineering, simulation and technical consultancy.
+      Selected work across data science, software engineering, simulation and technical consultancy. Case studies
+      describe the context, approach and outcome without disclosing confidential client details.
     </p>
 
     <div class="row g-4">
@@ -12,8 +13,22 @@
           <article class="card h-100 hmr-card">
             <div class="card-body">
               <p class="hmr-badge mb-2">{{ project.domain }}</p>
-              <h2 class="card-title h5">{{ project.title }}</h2>
+              <h2 class="card-title h5">
+                @if (project.slug) {
+                  <a [routerLink]="['/projects', project.slug]">{{ project.title }}</a>
+                } @else {
+                  {{ project.title }}
+                }
+              </h2>
               <p class="card-text">{{ project.description }}</p>
+              @if (project.highlight) {
+                <p class="project-highlight">{{ project.highlight }}</p>
+              }
+              @if (project.slug) {
+                <a class="article-link" [routerLink]="['/projects', project.slug]"
+                  >Read case study <span aria-hidden="true">→</span></a
+                >
+              }
             </div>
           </article>
         </div>

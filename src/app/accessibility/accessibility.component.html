@@ -1,0 +1,25 @@
+<section class="page-section">
+  <div class="container">
+    <p class="page-eyebrow">Accessibility</p>
+    <h1 class="page-title">Accessibility statement</h1>
+    <div class="statement-body">
+      <p class="page-lead">
+        This site aims to meet WCAG 2.1 level AA. It is a static site with semantic landmarks, keyboard-accessible
+        navigation and high-contrast text.
+      </p>
+      <h2>What is in place</h2>
+      <ul>
+        <li>A skip-to-content link and a &lt;main&gt; landmark with focus management on navigation.</li>
+        <li>Full keyboard navigation, visible focus indicators and aria-current="page" on active navigation links.</li>
+        <li>Descriptive headings and labels, `aria-live` alerts and reduced-motion handling for animations.</li>
+        <li>Automated axe-core accessibility checks on every route as part of the continuous integration pipeline.</li>
+      </ul>
+      <h2>Reporting a barrier</h2>
+      <p>
+        If you encounter an accessibility problem, please email <a href="mailto:{{ email }}">{{ email }}</a> with the
+        page address and a description of the issue. I will investigate and respond.
+      </p>
+      <p><a routerLink="/contact" routerLinkActive="active">Contact details</a></p>
+    </div>
+  </div>
+</section>

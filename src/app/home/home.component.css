@@ -51,13 +51,46 @@
   color: #f7f5f0;
 }
 
+.proof-points {
+  border-top: 1px solid rgba(247, 245, 240, 0.2);
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+}
+
+.proof-point {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.proof-value {
+  color: #e5a86b;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.proof-label {
+  color: #e2ded6;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .hero-emblem {
   color: #e5a86b;
   margin: 0 auto;
   max-width: 260px;
 }
 
+.alt-section {
+  background: #efece4;
+}
+
 .capability-card {
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem;
 }
 
@@ -67,10 +100,31 @@
   margin-bottom: 0.6rem;
 }
 
-.capability-card p:last-child {
+.capability-card h3 a {
+  color: var(--hmr-ink);
+  text-decoration: none;
+}
+
+.capability-card h3 a:hover {
+  color: var(--hmr-accent);
+  text-decoration: underline;
+}
+
+.capability-card p:last-of-type {
   color: var(--hmr-muted);
   line-height: 1.6;
   margin-bottom: 0;
+}
+
+.work-highlight {
+  color: var(--hmr-accent) !important;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.article-link {
+  font-weight: 700;
+  margin-top: 1rem;
 }
 
 .domain-list {

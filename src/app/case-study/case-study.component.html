@@ -1,0 +1,52 @@
+@if (study(); as caseStudy) {
+  <article class="page-section">
+    <div class="container">
+      <p class="page-eyebrow"><a routerLink="/projects" routerLinkActive="active">← All projects</a></p>
+      <p class="hmr-badge">{{ caseStudy.domain }}</p>
+      <h1 class="page-title">{{ caseStudy.title }}</h1>
+      <p class="page-lead mb-4">{{ caseStudy.summary }}</p>
+
+      <div class="highlight-callout">
+        <span class="hmr-badge">Outcome at a glance</span>
+        <p>{{ caseStudy.highlight }}</p>
+      </div>
+
+      <div class="case-sections">
+        <section>
+          <h2>Context &amp; constraint</h2>
+          <p>{{ caseStudy.context }}</p>
+        </section>
+        <section>
+          <h2>Approach</h2>
+          <p>{{ caseStudy.approach }}</p>
+        </section>
+        <section>
+          <h2>Outcome</h2>
+          <p>{{ caseStudy.outcome }}</p>
+        </section>
+        <section>
+          <h2>Stack &amp; methods</h2>
+          <ul class="stack-list">
+            @for (item of caseStudy.stack; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <div class="case-cta">
+        <a class="btn-hmr" routerLink="/contact" routerLinkActive="active">Discuss a similar problem</a>
+        <a class="btn-hmr-outline" routerLink="/projects" routerLinkActive="active">Back to projects</a>
+      </div>
+    </div>
+  </article>
+} @else {
+  <section class="page-section">
+    <div class="container">
+      <p class="page-eyebrow">404</p>
+      <h1 class="page-title">Case study not found</h1>
+      <p class="page-lead mb-4">No case study exists at this address.</p>
+      <a class="btn-hmr" routerLink="/projects" routerLinkActive="active">Return to projects</a>
+    </div>
+  </section>
+}

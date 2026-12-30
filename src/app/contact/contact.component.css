@@ -4,6 +4,7 @@
 
 .contact-card h2 {
   color: var(--hmr-ink);
+  font-size: 1.35rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
 }
@@ -14,6 +15,28 @@
 }
 
 .contact-email {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin: 1rem 0 1.25rem;
+}
+
+.enquiry-form .form-label {
+  color: var(--hmr-ink-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.enquiry-form .form-control:focus,
+.enquiry-form .form-select:focus {
+  border-color: var(--hmr-accent);
+  box-shadow: 0 0 0 0.2rem rgba(154, 79, 26, 0.2);
+}
+
+.checklist {
+  color: var(--hmr-ink-soft);
+  line-height: 1.6;
+  padding-left: 1.25rem;
+}
+
+.checklist li {
+  margin-bottom: 0.4rem;
 }

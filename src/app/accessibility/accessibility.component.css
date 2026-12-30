@@ -1,0 +1,21 @@
+.statement-body {
+  max-width: 75ch;
+}
+
+.statement-body h2 {
+  color: var(--hmr-accent);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.statement-body p,
+.statement-body li {
+  color: var(--hmr-ink-soft);
+  line-height: 1.75;
+}
+
+.statement-body li {
+  margin-bottom: 0.5rem;
+}

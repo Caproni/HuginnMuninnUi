@@ -44,7 +44,7 @@ test.describe('Huginn // Muninn', () => {
   test('shows contact details with a mailto link', async ({ page }) => {
     await page.goto('/contact');
     await expect(page.getByRole('heading', { name: 'Contact Details' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'edmund@huginnmuninnresearch.com' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'edmund@huginnmuninnresearch.com' }).first()).toHaveAttribute(
       'href',
       'mailto:edmund@huginnmuninnresearch.com'
     );
@@ -85,5 +85,63 @@ test.describe('Huginn // Muninn', () => {
     expect(stylesheets.every((sheet) => sheet.media === '' || sheet.media === 'all')).toBe(true);
     expect(await page.locator('nav.navbar').evaluate((nav) => getComputedStyle(nav).display)).toBe('flex');
     expect(cspErrors).toEqual([]);
+  });
+
+  test('opens a case study from the projects index with all sections', async ({ page }) => {
+    await page.goto('/projects');
+    await page.getByRole('link', { name: 'Pipeline Integrity Predictive Analytics' }).first().click();
+    await expect(page).toHaveURL(/\/projects\/pipeline-integrity-predictive-analytics$/);
+    await expect(page).toHaveTitle('Pipeline Integrity Predictive Analytics | Huginn // Muninn');
+    await expect(page.getByRole('heading', { name: 'Context & constraint' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Approach' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Outcome' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Stack & methods' })).toBeVisible();
+  });
+
+  test('shows services, about, accessibility and privacy pages', async ({ page }) => {
+    await page.goto('/services');
+    await expect(page.getByRole('heading', { name: 'How we can help' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Download capability statement (PDF)' })).toHaveAttribute(
+      'href',
+      'assets/HuginnMuninnCapabilityStatement.pdf'
+    );
+
+    await page.goto('/about');
+    await expect(page.getByRole('heading', { name: 'Thought and memory, applied' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/edmundgeorgebennett'
+    );
+
+    await page.goto('/accessibility');
+    await expect(page.getByRole('heading', { name: 'Accessibility statement' })).toBeVisible();
+    await page.goto('/privacy');
+    await expect(page.getByRole('heading', { name: 'Privacy note' })).toBeVisible();
+  });
+
+  test('filters blog articles by theme', async ({ page }) => {
+    await page.goto('/blog');
+    await expect(page.locator('article.card')).toHaveCount(6);
+    await page.getByRole('button', { name: 'Climate' }).click();
+    await expect(page.locator('article.card')).toHaveCount(2);
+    await expect(page.getByText('2 articles')).toBeVisible();
+  });
+
+  test('shows the project enquiry form and discovery files', async ({ page }) => {
+    await page.goto('/contact');
+    await expect(page.locator('form')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Prepare enquiry email' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'What to include in a first message' })).toBeVisible();
+
+    const sitemap = await page.request.get('/sitemap.xml');
+    expect(sitemap.status()).toBe(200);
+    expect(await sitemap.text()).toContain('https://huginnmuninnresearch.com/services');
+
+    const robots = await page.request.get('/robots.txt');
+    expect(robots.status()).toBe(200);
+    expect(await robots.text()).toContain('Sitemap: https://huginnmuninnresearch.com/sitemap.xml');
+
+    const ogImage = await page.request.get('/assets/og-image.png');
+    expect(ogImage.status()).toBe(200);
   });
 });

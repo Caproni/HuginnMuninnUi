@@ -1,0 +1,51 @@
+<section class="page-section">
+  <div class="container">
+    <p class="page-eyebrow">Services</p>
+    <h1 class="page-title">How we can help</h1>
+    <p class="page-lead mb-4">
+      Principal-led consultancy turning difficult data and physics problems into software and predictive services that
+      survive contact with production. Every engagement starts by making the constraints and trade-offs explicit.
+    </p>
+
+    <div class="row g-4">
+      @for (service of services; track service.title) {
+        <div class="col-md-6">
+          <article class="hmr-card service-card">
+            <h2>{{ service.title }}</h2>
+            <p>{{ service.description }}</p>
+            <ul>
+              @for (item of service.deliverables; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </article>
+        </div>
+      }
+    </div>
+
+    <p class="mt-4">
+      <a class="btn-hmr-outline" [href]="capabilityStatementUrl" download>Download capability statement (PDF)</a>
+    </p>
+  </div>
+</section>
+
+<section class="page-section alt-section">
+  <div class="container">
+    <p class="page-eyebrow">Engagement models</p>
+    <h2 class="page-title">Working together</h2>
+    <div class="row g-4">
+      @for (model of engagementModels; track model.title) {
+        <div class="col-md-4">
+          <article class="hmr-card service-card">
+            <h3>{{ model.title }}</h3>
+            <p>{{ model.description }}</p>
+          </article>
+        </div>
+      }
+    </div>
+    <p class="mt-4">
+      Unsure where to start? A two-week diagnostic is usually the quickest way to establish whether a problem is data,
+      model, architecture or decision-making. <a routerLink="/contact" routerLinkActive="active">Discuss a project</a>.
+    </p>
+  </div>
+</section>

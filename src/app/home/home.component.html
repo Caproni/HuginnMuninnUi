@@ -4,18 +4,23 @@
       <div class="col-lg-8">
         <p class="hero-eyebrow">Software · Data Science · Physics Simulation</p>
         <h1>We are Huginn // Muninn</h1>
-        <p class="hero-lead">
-          A consultancy delivering software development, data science and physics simulation — from complex
-          architectures and predictive services to dashboards that turn data into decisions.
-        </p>
+        <p class="hero-lead">{{ positioning }}</p>
         <div class="hero-actions">
-          <a class="btn-hmr" routerLink="/cv" routerLinkActive="active">View CV</a>
-          <a class="btn btn-outline-light hero-outline" routerLink="/projects" routerLinkActive="active"
-            >Explore projects</a
+          <a class="btn-hmr" routerLink="/contact" routerLinkActive="active">Discuss a project</a>
+          <a class="btn btn-outline-light hero-outline" routerLink="/services" routerLinkActive="active"
+            >Our services</a
           >
-          <a class="hero-text-link" routerLink="/contact" routerLinkActive="active"
-            >Get in touch <span aria-hidden="true">→</span></a
+          <a class="hero-text-link" routerLink="/cv" routerLinkActive="active"
+            >View CV <span aria-hidden="true">→</span></a
           >
+        </div>
+        <div class="proof-points">
+          @for (point of proofPoints; track point.value) {
+            <div class="proof-point">
+              <strong class="proof-value">{{ point.value }}</strong>
+              <span class="proof-label">{{ point.label }}</span>
+            </div>
+          }
         </div>
       </div>
       <div class="col-lg-4 d-none d-lg-block">
@@ -44,6 +49,31 @@
 
 <section class="page-section">
   <div class="container">
+    <p class="page-eyebrow">Selected work</p>
+    <h2 class="page-title">Evidence from delivery</h2>
+    <div class="row g-4">
+      @for (study of selectedWork; track study.slug) {
+        <div class="col-md-4">
+          <article class="hmr-card capability-card">
+            <p class="hmr-badge">{{ study.domain }}</p>
+            <h3 class="h5">
+              <a [routerLink]="['/projects', study.slug]">{{ study.title }}</a>
+            </h3>
+            <p>{{ study.summary }}</p>
+            <p class="work-highlight">{{ study.highlight }}</p>
+            <a class="article-link" [routerLink]="['/projects', study.slug]"
+              >Read case study <span aria-hidden="true">→</span></a
+            >
+          </article>
+        </div>
+      }
+    </div>
+    <p class="mt-4"><a class="btn-hmr-outline" routerLink="/projects" routerLinkActive="active">All projects</a></p>
+  </div>
+</section>
+
+<section class="page-section alt-section">
+  <div class="container">
     <p class="page-eyebrow">What we do</p>
     <h2 class="page-title">Capability across theory and delivery</h2>
     <p class="page-lead mb-4">
@@ -51,43 +81,51 @@
       to build solutions that hold up in production.
     </p>
     <div class="row g-4">
-      <div class="col-md-6 col-lg-3">
-        <article class="hmr-card capability-card">
-          <p class="hmr-badge">01</p>
-          <h3>Software Development</h3>
-          <p>Complex architectures, data pipelines and production services built with maintainability in mind.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <article class="hmr-card capability-card">
-          <p class="hmr-badge">02</p>
-          <h3>Data Science &amp; AI</h3>
-          <p>Predictive modelling, machine-learning pipelines and dashboards for informed, timely decisions.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <article class="hmr-card capability-card">
-          <p class="hmr-badge">03</p>
-          <h3>Physics Simulation</h3>
-          <p>Rigid-body dynamics, experimental design and analysis of trials and simulations.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <article class="hmr-card capability-card">
-          <p class="hmr-badge">04</p>
-          <h3>Engineering Consultancy</h3>
-          <p>Techno-economic modelling, research and technical leadership across challenging domains.</p>
-        </article>
-      </div>
+      @for (capability of capabilities; track capability.slug) {
+        <div class="col-md-6 col-lg-3">
+          <article class="hmr-card capability-card">
+            <p class="hmr-badge">{{ capability.number }}</p>
+            <h3>{{ capability.title }}</h3>
+            <p>{{ capability.description }}</p>
+          </article>
+        </div>
+      }
     </div>
+    <p class="mt-4">
+      <a class="btn-hmr-outline" routerLink="/services" routerLinkActive="active">Services &amp; engagement models</a>
+    </p>
     <div class="domains mt-5">
       <p class="page-eyebrow">Domain experience</p>
       <ul class="domain-list">
-        <li>Maritime physical simulation</li>
-        <li>Oil &amp; gas</li>
-        <li>Engineering consultancy</li>
-        <li>Soldier systems and tactical psychology</li>
+        @for (domain of domains; track domain) {
+          <li>{{ domain }}</li>
+        }
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <p class="page-eyebrow">Writing</p>
+    <h2 class="page-title">Latest from Rock Paper Science</h2>
+    <div class="row g-4">
+      @for (article of latestArticles; track article.url) {
+        <div class="col-md-4">
+          <article class="hmr-card capability-card">
+            <p class="hmr-badge">{{ article.theme }}</p>
+            <h3 class="h5">
+              <a [href]="article.url" rel="noopener noreferrer"
+                >{{ article.title }} <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <p>{{ article.summary }}</p>
+          </article>
+        </div>
+      }
+    </div>
+    <p class="mt-4">
+      <a class="btn-hmr-outline" routerLink="/blog" routerLinkActive="active">More writing &amp; articles</a>
+    </p>
   </div>
 </section>

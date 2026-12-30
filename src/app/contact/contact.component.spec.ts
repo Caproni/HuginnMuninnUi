@@ -20,9 +20,12 @@ describe('ContactComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renders a mailto link to the contact address', () => {
+  it('renders the direct email, enquiry form and first-message checklist', () => {
     const compiled: HTMLElement = fixture.nativeElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Contact Details');
     expect(compiled.querySelector('a[href="mailto:edmund@huginnmuninnresearch.com"]')).toBeTruthy();
+    expect(compiled.querySelector('form')).toBeTruthy();
+    expect(compiled.querySelector('#problem')?.getAttribute('required')).toBe('');
+    expect(compiled.querySelectorAll('.checklist li').length).toBe(5);
   });
 });

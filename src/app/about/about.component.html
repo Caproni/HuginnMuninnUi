@@ -1,0 +1,55 @@
+<section class="page-section">
+  <div class="container">
+    <p class="page-eyebrow">About</p>
+    <h1 class="page-title">Thought and memory, applied</h1>
+    <div class="about-body">
+      <p class="page-lead">
+        Huginn and Muninn are the ravens of thought and memory in Norse mythology. The name fits a consultancy built on
+        analysis, institutional memory and the discipline to learn from what actually happened rather than what was
+        hoped for.
+      </p>
+      <p>
+        Huginn // Muninn is led by Dr. Edmund Bennett, a Principal Data Scientist with a PhD in condensed matter physics
+        and an MMath, working at the intersection of software engineering, data science and industrial research. The
+        practice is deliberately principal-led: the person who scopes the problem is close to the people building the
+        solution.
+      </p>
+      <p>
+        Work spans predictive analytics for pipeline integrity, software products that turn expert workflows into
+        repeatable capability, techno-economic modelling for energy investment, and physics simulation for defence and
+        maritime problems.
+      </p>
+    </div>
+
+    <p class="about-links">
+      <a class="btn-hmr" href="{{ linkedin }}" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="btn-hmr-outline" routerLink="/cv" routerLinkActive="active">View CV</a>
+      <a class="btn-hmr-outline" href="assets/HuginnMuninnCapabilityStatement.pdf" download
+        >Capability statement (PDF)</a
+      >
+    </p>
+  </div>
+</section>
+
+<section class="page-section alt-section">
+  <div class="container">
+    <p class="page-eyebrow">Working principles</p>
+    <h2 class="page-title">How decisions are made</h2>
+    <div class="row g-4">
+      @for (principle of principles; track principle.title) {
+        <div class="col-md-6">
+          <article class="hmr-card principle-card">
+            <h3>{{ principle.title }}</h3>
+            <p>{{ principle.description }}</p>
+          </article>
+        </div>
+      }
+    </div>
+    <p class="mt-4">
+      Long-form writing on the ideas behind the work is published at
+      <a href="https://rockpaperscience.co.uk" rel="noopener noreferrer">Rock Paper Science</a>, or
+      <a routerLink="/contact" routerLinkActive="active">get in touch</a> directly at
+      <a href="mailto:{{ email }}">{{ email }}</a>.
+    </p>
+  </div>
+</section>

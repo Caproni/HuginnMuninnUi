@@ -7,8 +7,31 @@
   font-weight: 700;
 }
 
+.card-title a {
+  color: var(--hmr-ink);
+  text-decoration: none;
+}
+
+.card-title a:hover {
+  color: var(--hmr-accent);
+  text-decoration: underline;
+}
+
 .card-text {
   color: var(--hmr-muted);
   line-height: 1.6;
   margin-bottom: 0;
+}
+
+.project-highlight {
+  color: var(--hmr-accent);
+  font-weight: 700;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.article-link {
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.75rem;
 }

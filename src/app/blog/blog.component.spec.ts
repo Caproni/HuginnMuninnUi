@@ -26,4 +26,14 @@ describe('BlogComponent', () => {
     expect(Array.from(links).every((a) => a.href.startsWith('https://rockpaperscience.co.uk/blog/'))).toBe(true);
     expect(Array.from(links).every((a) => a.getAttribute('rel') === 'noopener noreferrer')).toBe(true);
   });
+
+  it('filters articles by theme', () => {
+    fixture.componentInstance.setTheme('climate');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('article.card').length).toBe(2);
+
+    fixture.componentInstance.setTheme('all');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('article.card').length).toBe(6);
+  });
 });

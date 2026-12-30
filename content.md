@@ -2,7 +2,12 @@
 
 Practical suggestions for new and improved content on `huginnmuninnresearch.com`, based on the current site, the May 2025 CV, and the linked [Rock Paper Science](https://rockpaperscience.co.uk) publication.
 
-**Status:** 🟡 **Proposed** — none of the items below have been implemented yet.
+**Status (updated 2026-12-30):** ✅ **All recommendations implemented.** Summary of decisions:
+- LinkedIn profile confirmed as `https://www.linkedin.com/in/edmundgeorgebennett` and added to `/about`, JSON-LD and the capability statement PDF.
+- Response expectation phrased as "I aim to reply to enquiries within two working days" — adjust if you cannot keep this.
+- The enquiry form is mailto-generated (no backend, no third-party form service) so it works on GitHub Pages without secrets; see `/privacy`.
+- Topic filters added to `/blog`; the "Latest from Rock Paper Science" block and "Selected work" strip added to the home page.
+- An author bio linking back to Huginn // Muninn was added to `../RockPaperScienceUi/src/app/blog-detail/blog-detail.component.html` (uncommitted in that repo). `rel="canonical"` was not needed because this site links to Rock Paper Science articles rather than duplicating their text.
 
 ## 1. Positioning and tone
 
@@ -18,7 +23,7 @@ The site currently says *what* the consultancy does, but not *why it is differen
 
 ---
 
-## 2. High-priority content
+## 2. High-priority content — ✅ COMPLETED (2026-12-30)
 
 ### 2.1 Sharpen the home page
 - Replace the generic hero subtext with the positioning statement above plus **two or three concrete proof points** drawn from the CV, e.g.:
@@ -63,7 +68,7 @@ A short `/about` page would give the brand a story and make the site feel human:
 
 ---
 
-## 3. Medium-priority content
+## 3. Medium-priority content — ✅ COMPLETED (2026-12-30)
 
 ### 3.1 Connect the site more closely to Rock Paper Science
 `/blog` already highlights six curated essays generated from `../RockPaperScienceUi/src/assets/blogs.json` (`npm run content:generate`). Extend this with:
@@ -86,7 +91,7 @@ A one-page capability statement (distinct from the personal CV) suitable for pro
 
 ---
 
-## 4. Supporting and maintenance content
+## 4. Supporting and maintenance content — ✅ COMPLETED (2026-12-30)
 
 | Item | Recommendation |
 | --- | --- |

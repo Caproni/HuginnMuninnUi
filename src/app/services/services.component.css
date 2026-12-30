@@ -1,0 +1,30 @@
+.alt-section {
+  background: #efece4;
+}
+
+.service-card {
+  padding: 1.5rem;
+}
+
+.service-card h2,
+.service-card h3 {
+  color: var(--hmr-accent);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.service-card p,
+.service-card li {
+  color: var(--hmr-ink-soft);
+  line-height: 1.65;
+}
+
+.service-card ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
+.service-card li {
+  margin-bottom: 0.35rem;
+}

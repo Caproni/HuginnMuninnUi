@@ -20,11 +20,18 @@ describe('HomeComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renders the consultancy introduction and calls to action', () => {
+  it('renders the positioning statement, proof points and primary CTA', () => {
     const compiled: HTMLElement = fixture.nativeElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('We are Huginn // Muninn');
+    expect(compiled.textContent).toContain('survive contact with production');
+    expect(compiled.textContent).toContain('£16m/yr');
+    expect(compiled.querySelector('a[href="/contact"]')?.textContent).toContain('Discuss a project');
     expect(compiled.textContent).toContain('Maritime physical simulation');
-    expect(compiled.querySelector('a[href="/cv"]')).toBeTruthy();
-    expect(compiled.querySelector('a[href="/projects"]')).toBeTruthy();
+  });
+
+  it('renders selected work and latest Rock Paper Science articles', () => {
+    const compiled: HTMLElement = fixture.nativeElement;
+    expect(compiled.querySelectorAll('a[href^="/projects/"]').length).toBeGreaterThanOrEqual(3);
+    expect(compiled.querySelectorAll('a[href^="https://rockpaperscience.co.uk/blog/"]').length).toBe(3);
   });
 });

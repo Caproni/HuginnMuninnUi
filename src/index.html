@@ -15,6 +15,11 @@
       property="og:description"
       content="Software development, data science, physics simulation and engineering consultancy."
     />
+    <meta property="og:image" content="https://huginnmuninnresearch.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Huginn // Muninn — Software, Data Science and Physics Simulation" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
@@ -22,6 +27,34 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Huginn // Muninn",
+            "url": "https://huginnmuninnresearch.com/",
+            "email": "edmund@huginnmuninnresearch.com",
+            "description": "Independent technical consultancy turning difficult data and physics problems into software and predictive services that survive contact with production.",
+            "sameAs": ["https://www.linkedin.com/in/edmundgeorgebennett", "https://rockpaperscience.co.uk"]
+          },
+          {
+            "@type": "Person",
+            "name": "Dr. Edmund Bennett",
+            "jobTitle": "Principal Data Scientist",
+            "url": "https://huginnmuninnresearch.com/about",
+            "email": "edmund@huginnmuninnresearch.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Newcastle Upon Tyne",
+              "addressCountry": "GB"
+            },
+            "sameAs": "https://www.linkedin.com/in/edmundgeorgebennett"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <app-hmr-root></app-hmr-root>

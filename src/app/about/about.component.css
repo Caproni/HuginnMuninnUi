@@ -1,0 +1,37 @@
+.alt-section {
+  background: #efece4;
+}
+
+.about-body {
+  max-width: 75ch;
+}
+
+.about-body p {
+  color: var(--hmr-ink-soft);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.principle-card {
+  padding: 1.5rem;
+}
+
+.principle-card h3 {
+  color: var(--hmr-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.principle-card p {
+  color: var(--hmr-ink-soft);
+  line-height: 1.65;
+  margin-bottom: 0;
+}

@@ -19,3 +19,31 @@
 .article-link {
   font-weight: 700;
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  background: var(--hmr-surface);
+  border: 1px solid var(--hmr-border);
+  border-radius: 0.35rem;
+  color: var(--hmr-ink-soft);
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--hmr-accent);
+  border-color: var(--hmr-accent);
+  color: #ffffff;
+}
+
+.article-count {
+  color: var(--hmr-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}

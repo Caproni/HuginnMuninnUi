@@ -40,24 +40,39 @@ Open `http://localhost:4200/`. The site is entirely static — no backend API or
 
 ```text
 src/app/
-  _data/              Generated blog highlights (from RockPaperScienceUi)
+  _data/              Site constants, case studies and generated blog highlights
   _interceptors/      HTTP error interceptor (feeds AlertService)
   _models/            Alert model
   _services/          Signal-based AlertService
+  about/              Origin and working principles (/about)
+  accessibility/      Accessibility statement (/accessibility)
   alert/              Dismissible alert display
-  blog/               Curated writing links to Rock Paper Science (/blog)
-  contact/            Contact details (/contact)
+  blog/               Curated writing and theme filters (/blog)
+  case-study/         Case study detail (/projects/:slug)
+  contact/            Enquiry form and direct contact (/contact)
   cv/                 CV with local images and PDF download (/cv)
-  home/               Consultancy overview (/home)
+  home/               Consultancy overview (/)
   navbar/             Bootstrap navbar
   no-page/            404 page
-  projects/           Selected projects (/projects)
+  privacy/            Privacy note (/privacy)
+  projects/           Selected projects index (/projects)
+  services/           Services and engagement models (/services)
   app.component.*     Root layout, skip link, <main>, footer
   app.routes.ts       Lazy-loaded route table with page titles
 scripts/              Content generation helper
 e2e/                  Playwright smoke and accessibility specs
-src/assets/           Local images, favicons and self-hosted fonts
+src/assets/           Local images, PDFs, OG image, favicons and self-hosted fonts
+src/sitemap.xml       Sitemap for search engines
+src/robots.txt        Crawler directives
 ```
+
+## Content maintenance
+
+- `src/assets/EdmundBennettCv_20250516.pdf` is the source of truth for roles and dates; update `src/app/cv/cv.component.html` alongside it.
+- Review roles, dates, proof points and blog highlights every quarter.
+- Keep all images local in `src/assets/` with descriptive alt text (company logos next to role headings use `alt=""`).
+- Do not publish the street address or phone number from the CV PDF, client names, or confidential figures without permission. Keep `edmund@huginnmuninnresearch.com` as the single public contact address.
+- The enquiry form prepares a structured email in the visitor's mail client — no backend, cookies or third-party form service is used. See `content.md` for the content strategy and `recommendations.md` for the technical modernisation record.
 
 ## Deployment
 
