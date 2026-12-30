@@ -1,23 +1,93 @@
-<div class="container">
-  <h1>We are Huginn // Muninn</h1>
-  <div class="row">
-    <div class="col-md">
-      <p>
-        We are a consultancy offering services in software development, data science and physics simulation, including
-        the design and implementation of complex architectures, implementation of data visualisation through dashboards
-        and predictive services. The team also has capability in specific domains:
-      </p>
-      <ul>
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-8">
+        <p class="hero-eyebrow">Software · Data Science · Physics Simulation</p>
+        <h1>We are Huginn // Muninn</h1>
+        <p class="hero-lead">
+          A consultancy delivering software development, data science and physics simulation — from complex
+          architectures and predictive services to dashboards that turn data into decisions.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-hmr" routerLink="/cv" routerLinkActive="active">View CV</a>
+          <a class="btn btn-outline-light hero-outline" routerLink="/projects" routerLinkActive="active"
+            >Explore projects</a
+          >
+          <a class="hero-text-link" routerLink="/contact" routerLinkActive="active"
+            >Get in touch <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </div>
+      <div class="col-lg-4 d-none d-lg-block">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 200 200" role="presentation" focusable="false">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" />
+            <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6" />
+            <path d="M46 128 L100 56 L154 128" fill="none" stroke="currentColor" stroke-width="2" opacity="0.7" />
+            <text
+              x="100"
+              y="116"
+              text-anchor="middle"
+              font-family="'Playfair Display', Georgia, serif"
+              font-size="42"
+              font-weight="700"
+              fill="currentColor"
+            >
+              H//M
+            </text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <p class="page-eyebrow">What we do</p>
+    <h2 class="page-title">Capability across theory and delivery</h2>
+    <p class="page-lead mb-4">
+      We combine rigorous analytical training with practical engineering delivery, working alongside domain specialists
+      to build solutions that hold up in production.
+    </p>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <article class="hmr-card capability-card">
+          <p class="hmr-badge">01</p>
+          <h3>Software Development</h3>
+          <p>Complex architectures, data pipelines and production services built with maintainability in mind.</p>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <article class="hmr-card capability-card">
+          <p class="hmr-badge">02</p>
+          <h3>Data Science &amp; AI</h3>
+          <p>Predictive modelling, machine-learning pipelines and dashboards for informed, timely decisions.</p>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <article class="hmr-card capability-card">
+          <p class="hmr-badge">03</p>
+          <h3>Physics Simulation</h3>
+          <p>Rigid-body dynamics, experimental design and analysis of trials and simulations.</p>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <article class="hmr-card capability-card">
+          <p class="hmr-badge">04</p>
+          <h3>Engineering Consultancy</h3>
+          <p>Techno-economic modelling, research and technical leadership across challenging domains.</p>
+        </article>
+      </div>
+    </div>
+    <div class="domains mt-5">
+      <p class="page-eyebrow">Domain experience</p>
+      <ul class="domain-list">
         <li>Maritime physical simulation</li>
         <li>Oil &amp; gas</li>
         <li>Engineering consultancy</li>
         <li>Soldier systems and tactical psychology</li>
       </ul>
-      <p class="cta">
-        <a class="btn btn-dark me-2" routerLink="/cv" routerLinkActive="active">View CV</a>
-        <a class="btn btn-outline-dark me-2" routerLink="/projects" routerLinkActive="active">Explore projects</a>
-        <a class="btn btn-outline-dark" routerLink="/contact" routerLinkActive="active">Get in touch</a>
-      </p>
     </div>
   </div>
-</div>
+</section>

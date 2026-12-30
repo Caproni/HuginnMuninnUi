@@ -20,9 +20,11 @@ test.describe('Huginn // Muninn', () => {
       'href',
       'assets/EdmundBennettCv_20250516.pdf'
     );
-    expect(await page.locator('img.profile-image').evaluate((img: HTMLImageElement) => img.naturalWidth > 0)).toBe(
-      true
-    );
+    await expect
+      .poll(() =>
+        page.locator('img.profile-image').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)
+      )
+      .toBe(true);
   });
 
   test('shows project and blog content instead of scaffolding', async ({ page }) => {
@@ -63,5 +65,25 @@ test.describe('Huginn // Muninn', () => {
     await page.locator('#navbarNav').getByRole('link', { name: 'Projects', exact: true }).click();
     await expect(page).toHaveURL(/\/projects$/);
     await expect(page.locator('#navbarNav')).not.toHaveClass(/show/);
+  });
+
+  test('applies the global stylesheet without CSP errors', async ({ page }) => {
+    const cspErrors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error' && message.text().includes('Content Security Policy')) {
+        cspErrors.push(message.text());
+      }
+    });
+
+    await page.goto('/');
+    const stylesheets = await page.evaluate(() =>
+      [...document.styleSheets]
+        .filter((sheet) => sheet.href)
+        .map((sheet) => ({ media: sheet.media.mediaText, rules: sheet.cssRules.length }))
+    );
+    expect(stylesheets.length).toBeGreaterThan(0);
+    expect(stylesheets.every((sheet) => sheet.media === '' || sheet.media === 'all')).toBe(true);
+    expect(await page.locator('nav.navbar').evaluate((nav) => getComputedStyle(nav).display)).toBe('flex');
+    expect(cspErrors).toEqual([]);
   });
 });

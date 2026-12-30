@@ -1,18 +1,97 @@
-.container {
-  margin-top: 50px;
+.hero {
+  background: linear-gradient(135deg, #191919 0%, #2b2926 100%);
+  color: #f7f5f0;
+  padding: 5rem 0 5.5rem;
 }
 
-h1 {
-  text-align: center;
-  font-size: 48px;
-  margin-bottom: 30px;
+.hero-eyebrow {
+  color: #e5a86b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
 }
 
-p {
-  font-size: 24px;
-  line-height: 1.5;
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
 }
 
-.cta {
-  margin-top: 30px;
+.hero-lead {
+  color: #e2ded6;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+.hero-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.hero-outline {
+  border-radius: 0.5rem;
+  font-weight: 700;
+  padding: 0.55rem 1.25rem;
+}
+
+.hero-text-link {
+  color: #e5a86b;
+  font-weight: 700;
+  padding: 0.5rem 0.25rem;
+}
+
+.hero-text-link:hover {
+  color: #f7f5f0;
+}
+
+.hero-emblem {
+  color: #e5a86b;
+  margin: 0 auto;
+  max-width: 260px;
+}
+
+.capability-card {
+  padding: 1.5rem;
+}
+
+.capability-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.capability-card p:last-child {
+  color: var(--hmr-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.domain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+}
+
+.domain-list li {
+  background: var(--hmr-surface);
+  border: 1px solid var(--hmr-border);
+  border-left: 3px solid var(--hmr-accent);
+  border-radius: 0.35rem;
+  color: var(--hmr-ink-soft);
+  padding: 0.5rem 0.9rem;
+}
+
+@media (max-width: 991.98px) {
+  .hero {
+    padding: 3.5rem 0 4rem;
+  }
 }

@@ -10,4 +10,11 @@ import { BLOG_HIGHLIGHTS, ROCK_PAPER_SCIENCE_URL } from '../_data/blog-highlight
 export class BlogComponent {
   readonly blogUrl = `${ROCK_PAPER_SCIENCE_URL}/meta`;
   readonly articles = BLOG_HIGHLIGHTS;
+
+  themeLabel(theme: string): string {
+    const labels: Record<string, string> = {
+      'computing-and-code': 'Computing & Code'
+    };
+    return labels[theme] ?? theme.replace(/-/g, ' ');
+  }
 }

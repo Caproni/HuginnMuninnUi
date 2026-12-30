@@ -1,4 +1,14 @@
-.container {
-  margin-top: 50px;
-  margin-bottom: 50px;
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  color: var(--hmr-ink);
+  font-weight: 700;
+}
+
+.card-text {
+  color: var(--hmr-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
 }

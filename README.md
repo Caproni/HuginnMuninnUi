@@ -72,3 +72,4 @@ src/assets/           Local images, favicons and self-hosted fonts
 - `aria-current="page"` on active nav links, `aria-live="polite"` for alerts, and `rel="noopener noreferrer"` on external links.
 - Reduced-motion handling for smooth scrolling and the 404 hover animation; axe-core checks all routes in CI.
 - Meta Content-Security-Policy in `src/index.html`; all fonts, images and favicons are served locally from `src/assets/`. Angular component styles require `style-src 'unsafe-inline'`.
+- Critical CSS inlining is disabled (`optimization.styles.inlineCritical: false` in `angular.json`) because Beasties injects an inline script to activate the main stylesheet, which the strict `script-src 'self'` CSP would block.

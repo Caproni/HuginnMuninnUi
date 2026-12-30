@@ -1,27 +1,35 @@
-<div class="container">
-  <h1>Writing &amp; Articles</h1>
-  <p class="lead">
-    Long-form essays on environmentalism, scientific curiosities, programming and data science are published at
-    <a [href]="blogUrl" rel="noopener noreferrer">Rock Paper Science</a>. A few favourites are highlighted below.
-  </p>
+<section class="page-section">
+  <div class="container">
+    <p class="page-eyebrow">Writing</p>
+    <h1 class="page-title">Writing &amp; Articles</h1>
+    <p class="page-lead mb-4">
+      Long-form essays on environmentalism, scientific curiosities, programming and data science are published at
+      <a [href]="blogUrl" rel="noopener noreferrer">Rock Paper Science</a>. A few favourites are highlighted below.
+    </p>
 
-  <div class="row g-4">
-    @for (article of articles; track article.url) {
-      <div class="col-md-6">
-        <article class="card h-100">
-          <div class="card-body">
-            <p class="card-subtitle text-muted mb-2">{{ article.theme }}</p>
-            <h2 class="card-title h5">
-              <a [href]="article.url" rel="noopener noreferrer">{{ article.title }}</a>
-            </h2>
-            <p class="card-text">{{ article.summary }}</p>
-          </div>
-        </article>
-      </div>
-    }
+    <div class="row g-4">
+      @for (article of articles; track article.url) {
+        <div class="col-md-6">
+          <article class="card h-100 hmr-card">
+            <div class="card-body d-flex flex-column">
+              <p class="hmr-badge mb-2">{{ themeLabel(article.theme) }}</p>
+              <h2 class="card-title h5">
+                <a [href]="article.url" rel="noopener noreferrer">
+                  {{ article.title }} <span aria-hidden="true">↗</span>
+                </a>
+              </h2>
+              <p class="card-text flex-grow-1">{{ article.summary }}</p>
+              <a class="article-link mt-2" [href]="article.url" rel="noopener noreferrer">
+                Read article <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+
+    <p class="mt-4">
+      <a class="btn-hmr" [href]="blogUrl" rel="noopener noreferrer">Browse all articles at Rock Paper Science</a>
+    </p>
   </div>
-
-  <p class="mt-4">
-    <a class="btn btn-dark" [href]="blogUrl" rel="noopener noreferrer">Browse all articles at Rock Paper Science</a>
-  </p>
-</div>
+</section>

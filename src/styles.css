@@ -20,6 +20,21 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+:root {
+  --hmr-ink: #191919;
+  --hmr-ink-soft: #2b2926;
+  --hmr-paper: #f7f5f0;
+  --hmr-surface: #ffffff;
+  --hmr-muted: #54524e;
+  --hmr-border: #dedad2;
+  --hmr-accent: #9a4f1a;
+  --hmr-accent-dark: #7a3e13;
+  --hmr-accent-light: #e5a86b;
+  --hmr-accent-soft: #f3e6d8;
+  --hmr-shadow: 0 6px 24px rgba(25, 25, 25, 0.06);
+  --hmr-radius: 0.5rem;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -37,12 +52,32 @@ body {
 
 body {
   font-family: 'Playfair Display', Playfair, Georgia, 'Helvetica Neue', sans-serif;
-  background: #f1f1f1;
-  color: #191919;
+  background: var(--hmr-paper);
+  color: var(--hmr-ink);
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+::selection {
+  background: var(--hmr-accent-soft);
+  color: var(--hmr-ink);
+}
+
+a {
+  color: var(--hmr-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--hmr-accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--hmr-accent-light);
+  outline-offset: 2px;
 }
 
 .app-shell {
@@ -51,7 +86,7 @@ body {
 
 .alert-container {
   position: fixed;
-  top: 4rem;
+  top: 4.5rem;
   left: 0;
   right: 0;
   z-index: 1030;
@@ -62,16 +97,198 @@ body {
   pointer-events: auto;
 }
 
+.btn-hmr {
+  background-color: var(--hmr-accent);
+  border: 1px solid var(--hmr-accent);
+  border-radius: var(--hmr-radius);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.55rem 1.25rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-hmr:hover,
+.btn-hmr:focus {
+  background-color: var(--hmr-accent-dark);
+  border-color: var(--hmr-accent-dark);
+  color: #ffffff;
+}
+
+.btn-hmr-outline {
+  background-color: transparent;
+  border: 1px solid var(--hmr-ink);
+  border-radius: var(--hmr-radius);
+  color: var(--hmr-ink);
+  font-weight: 700;
+  padding: 0.55rem 1.25rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-hmr-outline:hover,
+.btn-hmr-outline:focus {
+  background-color: var(--hmr-ink);
+  color: #ffffff;
+}
+
+.page-section {
+  padding: 3.5rem 0 4rem;
+}
+
+.page-eyebrow {
+  color: var(--hmr-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.page-title {
+  color: var(--hmr-ink);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.page-lead {
+  color: var(--hmr-muted);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+.hmr-card {
+  background: var(--hmr-surface);
+  border: 1px solid var(--hmr-border);
+  border-top: 3px solid var(--hmr-accent);
+  border-radius: var(--hmr-radius);
+  box-shadow: var(--hmr-shadow);
+  height: 100%;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hmr-card:hover {
+  box-shadow: 0 12px 28px rgba(25, 25, 25, 0.1);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hmr-card {
+    transition: none;
+  }
+
+  .hmr-card:hover {
+    transform: none;
+  }
+}
+
+.hmr-badge {
+  color: var(--hmr-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navbar-hmr {
+  background: var(--hmr-surface);
+  border-bottom: 3px solid var(--hmr-accent);
+  box-shadow: 0 2px 10px rgba(25, 25, 25, 0.04);
+  padding: 0.7rem 0;
+}
+
+.navbar-hmr .navbar-brand {
+  align-items: center;
+  color: var(--hmr-ink);
+  display: inline-flex;
+  font-size: 1.35rem;
+  font-weight: 700;
+  gap: 0.6rem;
+}
+
+.navbar-hmr .navbar-brand:hover {
+  color: var(--hmr-accent);
+}
+
+.navbar-hmr .brand-mark {
+  border-radius: 0.25rem;
+  background: var(--hmr-ink);
+  color: var(--hmr-accent-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.4rem;
+}
+
+.navbar-hmr .nav-link {
+  border-radius: 0.35rem;
+  color: var(--hmr-ink-soft);
+  font-weight: 600;
+  padding: 0.5rem 0.9rem !important;
+}
+
+.navbar-hmr .nav-link:hover,
+.navbar-hmr .nav-link.active {
+  background: var(--hmr-accent-soft);
+  color: var(--hmr-accent);
+}
+
+.navbar-hmr .nav-link-external {
+  border-left: 1px solid var(--hmr-border);
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .navbar-hmr .nav-link-external {
+    border-left: 0;
+    margin-left: 0;
+  }
+}
+
 .footer {
+  background: var(--hmr-ink);
+  border-top: 3px solid var(--hmr-accent);
+  color: #f7f5f0;
   flex-shrink: 0;
-  border-top: 1px solid #dee2e6;
-  padding: 12px;
-  background-color: #f8f9fa;
-  color: #212529;
+  margin: 0;
+  padding: 1rem;
   text-align: center;
+}
+
+.footer p {
   margin: 0;
 }
 
 .footer a {
-  color: #212529;
+  color: #f7f5f0;
+}
+
+.footer a:hover {
+  color: var(--hmr-accent-light);
+}
+
+@media print {
+  .navbar-hmr,
+  .footer,
+  .alert-container,
+  .visually-hidden-focusable,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .hmr-card {
+    border: 0;
+    box-shadow: none;
+  }
 }

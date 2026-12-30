@@ -1,13 +1,21 @@
-.container {
-  margin-top: 50px;
-  margin-bottom: 50px;
+.card-body {
+  padding: 1.5rem;
 }
 
 .card-title a {
-  color: inherit;
+  color: var(--hmr-ink);
   text-decoration: none;
 }
 
 .card-title a:hover {
-  text-decoration: underline;
+  color: var(--hmr-accent);
+}
+
+.card-text {
+  color: var(--hmr-muted);
+  line-height: 1.6;
+}
+
+.article-link {
+  font-weight: 700;
 }

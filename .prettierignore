@@ -9,3 +9,4 @@ package-lock.json
 src/app/_data/blog-highlights.ts
 src/assets/
 recommendations.md
+content.md

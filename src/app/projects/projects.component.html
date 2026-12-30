@@ -1,23 +1,28 @@
-<div class="container">
-  <h1>Projects</h1>
-  <p class="lead">Selected work across data science, software engineering, simulation and technical consultancy.</p>
+<section class="page-section">
+  <div class="container">
+    <p class="page-eyebrow">Selected work</p>
+    <h1 class="page-title">Projects</h1>
+    <p class="page-lead mb-4">
+      Selected work across data science, software engineering, simulation and technical consultancy.
+    </p>
 
-  <div class="row g-4">
-    @for (project of projects; track project.title) {
-      <div class="col-md-6">
-        <article class="card h-100">
-          <div class="card-body">
-            <p class="card-subtitle text-muted mb-2">{{ project.domain }}</p>
-            <h2 class="card-title h5">{{ project.title }}</h2>
-            <p class="card-text">{{ project.description }}</p>
-          </div>
-        </article>
-      </div>
-    }
+    <div class="row g-4">
+      @for (project of projects; track project.title) {
+        <div class="col-md-6">
+          <article class="card h-100 hmr-card">
+            <div class="card-body">
+              <p class="hmr-badge mb-2">{{ project.domain }}</p>
+              <h2 class="card-title h5">{{ project.title }}</h2>
+              <p class="card-text">{{ project.description }}</p>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+
+    <p class="mt-4">
+      For more detail on experience and qualifications, see the <a routerLink="/cv" routerLinkActive="active">CV</a>, or
+      <a routerLink="/contact" routerLinkActive="active">get in touch</a> to discuss a project.
+    </p>
   </div>
-
-  <p class="mt-4">
-    For more detail on experience and qualifications, see the <a routerLink="/cv" routerLinkActive="active">CV</a>, or
-    <a routerLink="/contact" routerLinkActive="active">get in touch</a> to discuss a project.
-  </p>
-</div>
+</section>

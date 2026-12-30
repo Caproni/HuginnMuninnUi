@@ -1,19 +1,13 @@
-.no-page-container {
-  text-align: center;
-  padding: 40px 20px;
-}
-
 .no-page-image {
-  padding: 0;
-  display: block;
-  margin: 0 auto 20px;
   background-image: url('/assets/footprints.jpeg');
-  height: 400px;
-  max-height: 60vh;
-  max-width: 100%;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+  display: block;
+  height: 320px;
+  margin: 0 auto 2rem;
+  max-height: 50vh;
+  max-width: 100%;
 }
 
 .no-page-image:hover {
