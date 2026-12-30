@@ -10,7 +10,11 @@
 # dependencies
 /node_modules
 .angular/
-package-lock.json
+.venv/
+
+# Playwright
+/playwright-report
+/test-results
 
 # profiling files
 chrome-profiler-events*.json

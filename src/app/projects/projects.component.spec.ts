@@ -1,25 +1,29 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { ProjectsComponent } from './projects.component';
 
 describe('ProjectsComponent', () => {
-  let component: ProjectsComponent;
   let fixture: ComponentFixture<ProjectsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProjectsComponent ]
-    })
-    .compileComponents();
-  });
+      imports: [ProjectsComponent],
+      providers: [provideRouter([])]
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(ProjectsComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('renders project cards and a CV link', () => {
+    const compiled: HTMLElement = fixture.nativeElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Projects');
+    expect(compiled.querySelectorAll('article.card').length).toBe(5);
+    expect(compiled.querySelector('a[href="/cv"]')).toBeTruthy();
   });
 });

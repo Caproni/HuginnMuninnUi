@@ -1,26 +1,67 @@
-<nav class="navbar navbar-expand-md navbar-light bg-light">
+<nav class="navbar navbar-expand-md navbar-light bg-light" aria-label="Main navigation">
   <div class="container-fluid">
-    <a class="navbar-brand" routerLink="" routerLinkActive="active">Huginn // Muninn </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <a class="navbar-brand" routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Huginn // Muninn
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" #navbarCollapse id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/cv" routerLinkActive="active" (click)="closeNavbar()">CV</a>
+          <a
+            class="nav-link"
+            routerLink="/cv"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeNavbar()"
+            >CV</a
+          >
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/projects" routerLinkActive="active" (click)="closeNavbar()">Projects</a>
+          <a
+            class="nav-link"
+            routerLink="/projects"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeNavbar()"
+          >
+            Projects
+          </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/blog" routerLinkActive="active" (click)="closeNavbar()">Blog</a>
+          <a
+            class="nav-link"
+            routerLink="/blog"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeNavbar()"
+            >Blog</a
+          >
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/contact" routerLinkActive="active" (click)="closeNavbar()">Contact</a>
+          <a
+            class="nav-link"
+            routerLink="/contact"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeNavbar()"
+          >
+            Contact
+          </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="https://rockpaperscience.co.uk">Rock Paper Science Blog</a>
+          <a class="nav-link" href="https://rockpaperscience.co.uk" rel="noopener noreferrer"
+            >Rock Paper Science Blog</a
+          >
         </li>
       </ul>
     </div>

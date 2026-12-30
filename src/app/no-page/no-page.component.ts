@@ -1,15 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-hmr-no-page',
   templateUrl: './no-page.component.html',
-  styleUrls: ['./no-page.component.css']
+  styleUrls: ['./no-page.component.css'],
+  imports: [RouterLink]
 })
-export class NoPageComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class NoPageComponent {}
