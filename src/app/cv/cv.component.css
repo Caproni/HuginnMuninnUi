@@ -24,6 +24,12 @@
   text-align: left;
 }
 
+.header .btn-light {
+  color: #191919;
+  background-color: #f8f9fa;
+  border-color: #f8f9fa;
+}
+
 .image-right {
   float: right;
   right: 0;
@@ -38,6 +44,10 @@
 .block {
   break-inside: avoid-column;
   padding-bottom: 0;
+}
+
+h3 {
+  break-after: avoid;
 }
 
 @media (min-width: 1120px) {

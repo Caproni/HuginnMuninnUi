@@ -16,28 +16,34 @@ interface Project {
 export class ProjectsComponent {
   readonly projects: Project[] = [
     {
-      title: 'Predictive Services for Unpiggable Pipelines',
-      domain: 'Oil & Gas / Machine Learning',
+      title: 'Pipeline Integrity Predictive Analytics',
+      domain: 'Oil & Gas / Machine Learning & AI',
       description:
-        'Architecture and implementation of complex machine learning and deployment pipelines for predictive maintenance and integrity assessment, integrated with existing ROSEN software through RESTful APIs.'
+        'Leading the technical development and sale of an industry-leading predictive analytics solution for pipeline integrity, with machine-learning pipelines and new revenue streams estimated at £16m annually.'
     },
     {
-      title: 'Client-Facing Analytics Dashboard Migration',
-      domain: 'Data Visualisation / Cloud',
+      title: 'Automated Report Creator',
+      domain: 'Software Product Development',
       description:
-        'Led the migration of an analytics dashboard between IaaS providers while adding features and fixing defects across Python data ingestion, C# data access and JavaScript front-end components.'
+        'Developed from scratch a major new software solution for GHD Digital and delivered this capability to GHD clients, supporting engineers in producing client reports.'
+    },
+    {
+      title: 'Techno-Economic Modelling for UK Wind Energy',
+      domain: 'Energy / Economic Modelling',
+      description:
+        'Delivered techno-economic modelling to inform major UK investments in wind energy, as part of regional leadership across energy and asset management.'
     },
     {
       title: 'Electricity and Water Network Audits',
       domain: 'Engineering / Field Data',
       description:
-        'Developed databases, graphical tools, simulations and mobile data-collection applications to support audits of electricity and water networks in Oman and the UAE.'
+        'Developed databases, GUIs, simulations and data collection applications to support audits of electricity and water networks in Oman and the UAE.'
     },
     {
       title: 'Maritime Rigid-Body Simulation',
       domain: 'Physics Simulation / Defence',
       description:
-        'Designed and conducted experiments and analysed trial and simulation data for maritime rigid-body dynamics and land-warfare concept development.'
+        'Designed and conducted experiments and analysed data from trials and simulations for maritime rigid-body dynamics and land-warfare concept development.'
     },
     {
       title: 'Public Service Software Delivery',

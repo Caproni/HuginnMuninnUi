@@ -141,6 +141,6 @@ Review of the Angular application, tests, Docker/nginx packaging, GitHub Actions
 ## Follow-up (outside initial scope)
 
 - One-time GitHub Pages setup: set **Source: GitHub Actions** and configure the custom domain `huginnmuninnresearch.com` plus DNS/Enforce HTTPS under repository Settings → Pages (Actions deployments ignore `CNAME` files). Confirm the first `deploy.yaml` run succeeds.
-- Supply the updated CV content when ready; current CV text/dates are carried over from the previous site.
+- ✅ **Updated CV applied (2026-12-30):** CV page rebuilt from `EdmundBennettCv_20250516.pdf` (summary, skills, employment history, academic training) with a downloadable PDF at `src/assets/EdmundBennettCv_20250516.pdf`; `/projects` descriptions aligned with the new CV.
 - Cross-repo design-token/component sharing with `../RockPaperScienceUi` (would require changes in both repositories).
 - Revisit CSP `style-src 'unsafe-inline'` if Angular component styles are ever externalised.

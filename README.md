@@ -47,7 +47,7 @@ src/app/
   alert/              Dismissible alert display
   blog/               Curated writing links to Rock Paper Science (/blog)
   contact/            Contact details (/contact)
-  cv/                 CV with local images (/cv)
+  cv/                 CV with local images and PDF download (/cv)
   home/               Consultancy overview (/home)
   navbar/             Bootstrap navbar
   no-page/            404 page

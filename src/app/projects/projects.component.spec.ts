@@ -23,7 +23,7 @@ describe('ProjectsComponent', () => {
   it('renders project cards and a CV link', () => {
     const compiled: HTMLElement = fixture.nativeElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Projects');
-    expect(compiled.querySelectorAll('article.card').length).toBe(5);
+    expect(compiled.querySelectorAll('article.card').length).toBe(6);
     expect(compiled.querySelector('a[href="/cv"]')).toBeTruthy();
   });
 });

@@ -15,7 +15,11 @@ test.describe('Huginn // Muninn', () => {
     await page.locator('#navbarNav').getByRole('link', { name: 'CV', exact: true }).click();
     await expect(page).toHaveURL(/\/cv$/);
     await expect(page).toHaveTitle('CV | Huginn // Muninn');
-    await expect(page.getByRole('heading', { name: /Edmund Bennett PhD MMATH/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Dr\. Edmund Bennett, PhD MMATH/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
+      'href',
+      'assets/EdmundBennettCv_20250516.pdf'
+    );
     expect(await page.locator('img.profile-image').evaluate((img: HTMLImageElement) => img.naturalWidth > 0)).toBe(
       true
     );
